@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "published": "2026-12-11",
+  "notes": "初始版本。",
+  "downloads": {
+    "chrome": "https://github.com/mynamecf/WeChat_To_Markdown/releases/latest",
+    "firefox": "",
+    "offline": "https://github.com/mynamecf/WeChat_To_Markdown/releases/latest"
+  }
+}

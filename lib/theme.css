@@ -1,0 +1,20 @@
+/*
+ * lib/theme.css —— 品牌色变量，全仓唯一来源
+ *
+ * 有 5 个使用面，全部指向这一份，改色只改这里：
+ *   1) popup.html / options.html / history.html / queue.html —— <link rel="stylesheet"> 直接引用；
+ *   2) floating.js 的浮窗（注入到微信页面、跑在 shadow DOM 里）——
+ *      manifest 的 content_scripts.css 把本文件注入页面，自定义属性会跨 shadow 边界
+ *      继承到 :host 之下（all: initial 只重置常规属性，不重置自定义属性），
+ *      所以浮窗的 :host 里不再重复声明一份。
+ *
+ * 以前 5 处各抄一遍，改一次色要动 5 个文件，漏一个就是「配置页绿、浮窗还是旧绿」。
+ */
+:root {
+  --brand-green: #07C160;       /* 主色：按钮、选中态、进度条 */
+  --brand-green-dark: #06AD56;  /* 悬停加深 */
+  --brand-green-light: #E6F9F0; /* 浅底：选中项背景 */
+  --brand-green-soft: #B7ECD1;  /* 更浅的底：标签背景 */
+  --brand-green-text: #0A7A42;  /* 浅底上的深色文字 */
+  --brand-green-rgb: 7, 193, 96; /* 用于 rgba(var(--brand-green-rgb), .3) 的半透明阴影 */
+}
