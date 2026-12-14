@@ -457,6 +457,31 @@
     }
   });
 
+  /**
+   * <strong> 里只装了一张图：把外壳拆掉。
+   *
+   * 微信编辑器插图片时会顺手把图塞进 <strong style="font-weight:bold">，
+   * 这种包裹对图片没有任何视觉效果。但 Turndown 的 strong 规则照常吐
+   * 「**」+ content + 「**」，而上面这条图片规则返回的内容自带前后空行，
+   * 于是导出成：
+   *
+   *   **
+   *
+   *   ![]({{IMG_7}})
+   *
+   *   **
+   *
+   * 图片被抽成块级后，两个 ** 各自落单成行。识别条件是「没有任何文字 +
+   * 含媒体子元素」，只命中这类纯媒体包裹；带文字的加粗（**重点**）走的
+   * 仍是 Turndown 默认规则，一个字符都不动。
+   */
+  turndownService.addRule('wxmdBoldMedia', {
+    filter: node => /^(STRONG|B|EM|I)$/.test(node.nodeName)
+      && !node.textContent.trim()
+      && !!node.querySelector('img, video, audio, iframe, svg'),
+    replacement: content => content
+  });
+
   // 表格的两条规则（单元格压成一行、单元格内 <br> 写字面 <br>）在 lib/tables.js。
   // 必须排在 gfm 的 tableCell 之后注册：Turndown 后注册的规则优先，否则被 gfm 覆盖回旧行为。
   if (WXMD_TABLES && typeof WXMD_TABLES.installRules === 'function') {
